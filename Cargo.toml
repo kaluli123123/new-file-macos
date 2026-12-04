@@ -1,0 +1,13 @@
+[package]
+name = "finder-new-file"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+crate-type = ["staticlib"]
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+strip = "debuginfo"

@@ -1,0 +1,12 @@
+"New File" = "新建文件";
+"File name" = "文件名";
+"File type" = "文件格式";
+"Extension" = "扩展名";
+"Custom extension" = "自定义扩展名";
+"e.g. py" = "例如 py";
+"More…" = "更多…";
+"Create" = "创建";
+"Cancel" = "取消";
+"Enter an extension, such as py or tar.gz." = "请输入扩展名，例如 py 或 tar.gz。";
+"Enter a valid file name without /, : or control characters." = "请填写有效的文件名，不能包含 /、: 或控制字符。";
+"A file with this name already exists. Choose another name." = "已有同名文件，请换一个名字。";
