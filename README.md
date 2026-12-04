@@ -71,6 +71,8 @@ Enable the extension in **System Settings → General → Login Items & Extensio
 
 ### Mac 提示「无法验证开发者」怎么办？
 
+**方式一：在系统设置点「仍要打开」**
+
 如果 App 是你刚从[本项目的下载页](https://github.com/kaluli123123/new-file-macos/releases/latest)下载的，并且你信任它，不用打开终端：
 
 1. 双击 **Finder New File**。看到「无法验证开发者」提示时，关掉提示窗口。
@@ -82,6 +84,23 @@ Enable the extension in **System Settings → General → Login Items & Extensio
 找不到「仍要打开」？先确认刚刚双击过 App，再回到「隐私与安全性」。[Apple 官方说明](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
 
 **English:** If you trust the copy from this project’s release page and macOS says it cannot verify the developer, dismiss the warning. Open **Apple menu  → System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. If macOS says the app is damaged or will damage your computer, don’t open it.
+
+**方式二：复制命令到终端**
+
+仅用于从本项目官网下载、且你信任的副本。先把解压出的 App 拖进「应用程序」，打开「终端」，粘贴下面整段，按回车：
+
+```sh
+app="/Applications/Finder New File.app"
+codesign --verify --deep --strict "$app" &&
+  xattr -dr com.apple.quarantine "$app" &&
+  open "$app"
+```
+
+如果你把 App 放在自己的「应用程序」文件夹，第一行改成 `app="$HOME/Applications/Finder New File.app"`。
+
+这只移除这个 App 的下载隔离标记，不关闭系统安全检查，也不修复坏签名。签名校验失败时，命令会停住，不会打开 App。若 Mac 提示「已损坏」或「会损坏你的电脑」，不要使用这条命令。
+
+**English:** For a trusted copy from this project’s release page, paste the commands above into Terminal. They check the signature before removing quarantine for this app only. Do not use them for a damaged app or a malware warning.
 
 <details>
 <summary>会用终端？查看校验和本机安装命令 / Terminal instructions</summary>
