@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="188" viewBox="0 0 720 188" role="img" aria-labelledby="title">
+  <title id="title">1. 关闭提示；2. 打开系统设置；3. 点击仍要打开</title>
+  <rect width="720" height="188" rx="20" fill="#eff4fa"/>
+  <g fill="#fff" stroke="#cad6e5" stroke-width="2">
+    <rect x="16" y="16" width="208" height="156" rx="14"/>
+    <rect x="256" y="16" width="208" height="156" rx="14"/>
+    <rect x="496" y="16" width="208" height="156" rx="14"/>
+  </g>
+  <g fill="#164988">
+    <circle cx="44" cy="44" r="15"/><circle cx="284" cy="44" r="15"/><circle cx="524" cy="44" r="15"/>
+  </g>
+  <g fill="#fff" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="44" y="50">1</text><text x="284" y="50">2</text><text x="524" y="50">3</text>
+  </g>
+  <g fill="none" stroke="#164988" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M234 94h12m-5-5 5 5-5 5m233-5h12m-5-5 5 5-5 5"/>
+    <rect x="67" y="64" width="106" height="75" rx="9"/>
+    <path d="M67 82h106m-96-9 6 6m0-6-6 6"/>
+    <path d="M120 94l16 27h-32z" fill="#ffebbd" stroke="#8a5810"/><path d="M120 103v7m0 5h.1" stroke="#8a5810"/>
+    <rect x="304" y="62" width="112" height="78" rx="9"/>
+    <path d="M332 62v78"/>
+    <rect x="310" y="103" width="16" height="9" rx="3" fill="#164988"/>
+    <path d="M374 79l17 6v14c0 9-7 17-17 22-10-5-17-13-17-22V85z" fill="#ddedff"/>
+    <path d="m367 99 5 5 9-10"/>
+    <rect x="545" y="67" width="110" height="67" rx="9"/>
+    <path d="M558 82h53m-53 10h32" stroke="#738aa6"/>
+    <rect x="574" y="104" width="68" height="18" rx="5" fill="#164988"/>
+    <path d="m601 113 4 4 7-8" stroke="#fff"/>
+    <path d="m632 118 3 23 5-7 7-2z" fill="#fff" stroke="#12243b"/>
+  </g>
+</svg>

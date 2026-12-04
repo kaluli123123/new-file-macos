@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="188" viewBox="0 0 720 188" role="img" aria-labelledby="title">
+  <title id="title">1. 将 App 放入应用程序；2. 打开终端；3. 粘贴命令并按回车</title>
+  <rect width="720" height="188" rx="20" fill="#eff4fa"/>
+  <g fill="#fff" stroke="#cad6e5" stroke-width="2">
+    <rect x="16" y="16" width="208" height="156" rx="14"/>
+    <rect x="256" y="16" width="208" height="156" rx="14"/>
+    <rect x="496" y="16" width="208" height="156" rx="14"/>
+  </g>
+  <g fill="#164988">
+    <circle cx="44" cy="44" r="15"/><circle cx="284" cy="44" r="15"/><circle cx="524" cy="44" r="15"/>
+  </g>
+  <g fill="#fff" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="44" y="50">1</text><text x="284" y="50">2</text><text x="524" y="50">3</text>
+  </g>
+  <g fill="none" stroke="#164988" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M234 94h12m-5-5 5 5-5 5m233-5h12m-5-5 5 5-5 5"/>
+    <path d="M75 94h37l9 9h44v31H75z" fill="#ddedff"/>
+    <path d="M120 62v27m-8-8 8 8 8-8"/>
+    <rect x="306" y="67" width="108" height="69" rx="9" fill="#162941"/>
+    <path d="M306 82h108m-91 13 9 8-9 8m17 1h13" stroke="#d8ecff"/>
+    <path d="M565 78h-13v57h62V78h-13m-35 0v-9h10a8 8 0 0 1 16 0h9v9z" fill="#ddedff"/>
+    <path d="M565 94h34m-34 12h25m-25 12h18"/>
+    <rect x="607" y="104" width="40" height="29" rx="6" fill="#164988"/>
+    <path d="M636 112v9h-18m4-4-4 4 4 4" stroke="#fff"/>
+  </g>
+</svg>

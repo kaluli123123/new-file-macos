@@ -69,38 +69,13 @@ Enable the extension in **System Settings → General → Login Items & Extensio
 
 <a id="signing-troubleshooting"></a>
 
-### Mac 提示「无法验证开发者」怎么办？
+### 首次打开 App / First launch
 
-**方式一：在系统设置点「仍要打开」**
+如果 Mac 提示「无法验证开发者」，请选你的语言。每种语言都有两张步骤图：**在系统设置里打开**，或**复制命令到终端**。 / Choose your language for both illustrated options.
 
-如果 App 是你刚从[本项目的下载页](https://github.com/kaluli123123/new-file-macos/releases/latest)下载的，并且你信任它，不用打开终端：
+[中文](docs/first-launch.md#zh-guide) · [English](docs/first-launch.md#en-guide) · [日本語](docs/first-launch.md#ja-guide) · [한국어](docs/first-launch.md#ko-guide) · [Português](docs/first-launch.md#pt-guide) · [Español](docs/first-launch.md#es-guide)
 
-1. 双击 **Finder New File**。看到「无法验证开发者」提示时，关掉提示窗口。
-2. 点击屏幕左上角的 **苹果菜单  → 系统设置 → 隐私与安全性**。
-3. 向下滚动，点击 **仍要打开**，再确认。如果 Mac 要求验证身份，按屏幕提示操作。
-
-**如果 Mac 说 App「已损坏」或「会损坏你的电脑」，不要点「仍要打开」。** 先删掉这次下载的副本，从本项目的下载页重新下载。如果仍有同样的提示，先不要使用。
-
-找不到「仍要打开」？先确认刚刚双击过 App，再回到「隐私与安全性」。[Apple 官方说明](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
-
-**English:** If you trust the copy from this project’s release page and macOS says it cannot verify the developer, dismiss the warning. Open **Apple menu  → System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. If macOS says the app is damaged or will damage your computer, don’t open it.
-
-**方式二：复制命令到终端**
-
-仅用于从本项目官网下载、且你信任的副本。先把解压出的 App 拖进「应用程序」，打开「终端」，粘贴下面整段，按回车：
-
-```sh
-app="/Applications/Finder New File.app"
-codesign --verify --deep --strict "$app" &&
-  xattr -dr com.apple.quarantine "$app" &&
-  open "$app"
-```
-
-如果你把 App 放在自己的「应用程序」文件夹，第一行改成 `app="$HOME/Applications/Finder New File.app"`。
-
-这只移除这个 App 的下载隔离标记，不关闭系统安全检查，也不修复坏签名。签名校验失败时，命令会停住，不会打开 App。若 Mac 提示「已损坏」或「会损坏你的电脑」，不要使用这条命令。
-
-**English:** For a trusted copy from this project’s release page, paste the commands above into Terminal. They check the signature before removing quarantine for this app only. Do not use them for a damaged app or a malware warning.
+**如果 Mac 提示 App 已损坏或会损坏电脑，不要打开。 / Do not open an app that macOS says is damaged or will damage your computer.**
 
 <details>
 <summary>会用终端？查看校验和本机安装命令 / Terminal instructions</summary>
