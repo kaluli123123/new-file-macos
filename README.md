@@ -69,11 +69,24 @@ Enable the extension in **System Settings → General → Login Items & Extensio
 
 <a id="signing-troubleshooting"></a>
 
-### 首次打开被拦截或签名验证失败 / Signing troubleshooting
+### Mac 提示「无法验证开发者」怎么办？
 
-下载版只有本地 ad-hoc 签名，没有 Developer ID 签名或 Apple 公证。**系统不认可开发者**，不等于**文件签名已损坏**。
+如果 App 是你刚从[本项目的下载页](https://github.com/kaluli123123/new-file-macos/releases/latest)下载的，并且你信任它，不用打开终端：
 
-The download is ad-hoc signed, not Developer ID–signed or notarized. A Gatekeeper warning about the developer is different from a broken bundle signature.
+1. 双击 **Finder New File**。看到「无法验证开发者」提示时，关掉提示窗口。
+2. 点击屏幕左上角的 **苹果菜单  → 系统设置 → 隐私与安全性**。
+3. 向下滚动，点击 **仍要打开**，再确认。如果 Mac 要求验证身份，按屏幕提示操作。
+
+**如果 Mac 说 App「已损坏」或「会损坏你的电脑」，不要点「仍要打开」。** 先删掉这次下载的副本，从本项目的下载页重新下载。如果仍有同样的提示，先不要使用。
+
+找不到「仍要打开」？先确认刚刚双击过 App，再回到「隐私与安全性」。[Apple 官方说明](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)
+
+**English:** If you trust the copy from this project’s release page and macOS says it cannot verify the developer, dismiss the warning. Open **Apple menu  → System Settings → Privacy & Security**, scroll down, and click **Open Anyway**. If macOS says the app is damaged or will damage your computer, don’t open it.
+
+<details>
+<summary>会用终端？查看校验和本机安装命令 / Terminal instructions</summary>
+
+下载版只有本地签名，没有经过 Apple 公证。 / The download is ad-hoc signed, not notarized.
 
 从 [v0.1.0 Release](https://github.com/kaluli123123/new-file-macos/releases/tag/v0.1.0) 下载 ZIP 和 `.sha256` 文件到同一个目录（这里以「下载」为例），校验并解压：
 
@@ -89,7 +102,7 @@ shasum -a 256 -c "$zip.sha256" &&
 ```
 
 - **校验失败 / Verification fails:** 不要打开或自行重签下载件。从 Release 重新下载；仍失败就从源码构建。 Do not open or re-sign the downloaded copy. Download it again or build from source.
-- **校验通过，但 macOS 无法验证开发者 / Verification passes, but macOS cannot verify the developer:** 优先从源码构建。只有在信任发布者、且系统提供该选项时，才使用 Apple 的[单个 App「仍要打开」流程](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)。 Build locally first, or use Apple’s per-app **Open Anyway** option if you trust the publisher and macOS offers it.
+- **签名校验通过，但 Mac 仍不认可开发者 / Verification passes, but macOS cannot verify the developer:** 可按下方命令在自己的 Mac 上构建。 / You can build it locally with the commands below.
 
 在本机从对应版本的源码构建并签名（需 Rust 和 Xcode Command Line Tools）：
 
@@ -102,6 +115,8 @@ bash scripts/install.sh && open "$HOME/Applications/Finder New File.app"
 ```
 
 如果安装脚本提示 App 已存在，先按上面的更新说明卸载旧版；装完再启用 Finder 扩展。无需关闭 Gatekeeper 或运行 `sudo`。 If the app is already installed, follow the update instructions above before installing again. Leave Gatekeeper enabled; no `sudo` is needed.
+
+</details>
 
 ## 卸载
 
