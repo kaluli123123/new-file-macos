@@ -2,6 +2,8 @@
 
 [中文](#中文) · [English](#english) · [日本語](#日本語) · [한국어](#한국어) · [Português](#português) · [Español](#español)
 
+[下载 / Download](https://github.com/kaluli123123/new-file-macos/releases/latest) · [签名故障排查 / Signing troubleshooting](#signing-troubleshooting)
+
 ![Running Finder New File dialog on macOS](docs/images/new-file.png)
 
 ## 中文
@@ -64,6 +66,42 @@ Enable the extension in **System Settings → General → Login Items & Extensio
 更新已安装的版本：先关闭扩展并运行 `bash scripts/uninstall.sh`，再按上面的步骤安装并启用。
 
 插件不会弹出逐目录授权面板，也不申请完全磁盘访问。Finder 扩展保持沙盒；主 App 按需启动，核验发送方，并仅在确认创建时写入。macOS 的隐私保护、文件权限及只读卷限制仍然有效。
+
+<a id="signing-troubleshooting"></a>
+
+### 首次打开被拦截或签名验证失败 / Signing troubleshooting
+
+下载版只有本地 ad-hoc 签名，没有 Developer ID 签名或 Apple 公证。**系统不认可开发者**，不等于**文件签名已损坏**。
+
+The download is ad-hoc signed, not Developer ID–signed or notarized. A Gatekeeper warning about the developer is different from a broken bundle signature.
+
+从 [v0.1.0 Release](https://github.com/kaluli123123/new-file-macos/releases/tag/v0.1.0) 下载 ZIP 和 `.sha256` 文件到同一个目录（这里以「下载」为例），校验并解压：
+
+Download both assets to the same directory (`Downloads` in this example), then verify and extract:
+
+```sh
+zip=Finder-New-File-v0.1.0-macos-arm64.zip
+cd "$HOME/Downloads" &&
+shasum -a 256 -c "$zip.sha256" &&
+  unpack=$(mktemp -d) &&
+  ditto -x -k "$zip" "$unpack" &&
+  codesign --verify --deep --strict --verbose=2 "$unpack/Finder New File.app"
+```
+
+- **校验失败 / Verification fails:** 不要打开或自行重签下载件。从 Release 重新下载；仍失败就从源码构建。 Do not open or re-sign the downloaded copy. Download it again or build from source.
+- **校验通过，但 macOS 无法验证开发者 / Verification passes, but macOS cannot verify the developer:** 优先从源码构建。只有在信任发布者、且系统提供该选项时，才使用 Apple 的[单个 App「仍要打开」流程](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac)。 Build locally first, or use Apple’s per-app **Open Anyway** option if you trust the publisher and macOS offers it.
+
+在本机从对应版本的源码构建并签名（需 Rust 和 Xcode Command Line Tools）：
+
+Build and ad-hoc sign the released source on your Mac (requires Rust and Xcode Command Line Tools):
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/kaluli123123/new-file-macos.git &&
+cd new-file-macos &&
+bash scripts/install.sh && open "$HOME/Applications/Finder New File.app"
+```
+
+如果安装脚本提示 App 已存在，先按上面的更新说明卸载旧版；装完再启用 Finder 扩展。无需关闭 Gatekeeper 或运行 `sudo`。 If the app is already installed, follow the update instructions above before installing again. Leave Gatekeeper enabled; no `sudo` is needed.
 
 ## 卸载
 
